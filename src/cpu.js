@@ -1,5 +1,5 @@
 class CPU {
-    constructor(renderer, keyboard, speaker) {
+    constructor(renderer, keyboard, speaker, speed = 10) {
         this.renderer = renderer;
         this.keyboard = keyboard;
         this.speaker = speaker;
@@ -26,7 +26,7 @@ class CPU {
         // Certaines instructions demandent de mettre en pause, telles que Fx0A.
         this.paused = false;
 
-        this.speed = 10;
+        this.speed = speed;
     }
 
     loadSpritesIntoMemory() {
@@ -57,54 +57,16 @@ class CPU {
         }
     }
 
-    reset() {
-        this.renderer.clear();
-        this.memory = new Uint8Array(4096);
-        this.v = new Uint8Array(16);
-        this.i = 0;
-        this.delayTimer = 0;
-        this.soundTimer = 0;
-        this.pc = 0x200;
-        this.paused = false;
-        this.stack = [];
-    }
-
     loadProgramIntoMemory(program) {
-        this.reset();
         for (let loc = 0; loc < program.length; loc++) {
             this.memory[0x200 + loc] = program[loc];
         }
     }
 
     loadRom(file) {
-        if (file) {
-            file.arrayBuffer().then((value) => {
-                this.loadProgramIntoMemory(new Uint8Array(value));
-            });
-        } else {
-            console.warn("Failed to load rom");
-        }
-    //     let request = new XMLHttpRequest;
-    //     let self = this;
-    //
-    //     // Gère la réponse reçue en envoyant (request.send()) la requête.
-    //     request.onload = function () {
-    //         // Si la requête a du contenu
-    //         if (request.response) {
-    //             // Stocke le contenu de la réponse dans un array de 8 bits.
-    //             let program = new Uint8Array(request.response);
-    //
-    //             // Charge la ROM/Programme dans la mémoire
-    //             self.loadProgramIntoMemory(program);
-    //         }
-    //     }
-    //
-    //     // Initialiser la requête GET pour récupérer la ROM depuis le dossier ROM.
-    //     request.open("GET", 'roms/' + romName);
-    //     request.responseType = 'arraybuffer';
-    //
-    //     // Envoyer la requête
-    //     request.send();
+        file.arrayBuffer().then((value) => {
+            this.loadProgramIntoMemory(new Uint8Array(value));
+        }).catch((err) => console.error("Echec lors du chargement de la rom : " + err));
     }
 
     cycle() {
