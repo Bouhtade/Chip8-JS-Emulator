@@ -1,5 +1,6 @@
 # Chip8 JS Emulator
 Un émulateur simple écrit en Javascript pour le système Chip-8, fonctionne dans la plupart des cas mais pas tous (notamment pour certaines spécificités des différentes versions de Chip-8). 
+Utilisable [en ligne](https://Bouhtade.github.io/Chip8-JS-Emulator)
 Ne sera pas mis à jour car ce projet n'a été réalisé que pour apprendre comment fonctionne les émulateurs.
 ## Fonctionnalités
 * Un système d'affichage monochrome dont on peut choisir la couleur d'affichage
