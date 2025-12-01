@@ -2,6 +2,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <link rel="icon" type="image/webp" href="icon.webp">
         <link rel="stylesheet" href="style.css">
         <title>Chip-8 Emulator</title>
         <script type="module" src="src/chip8.js"></script>
@@ -12,6 +13,12 @@
         <div class="menu-rom-select">
             <label for="rom-select">Choisissez une Rom à charger</label>
             <input type="file" id="rom-select" >
+            <label>Couleur des pixels
+                <input type="color" id="pixel-color" value="#CC3366">
+            </label>
+            <label>Taille de l'écran
+                <input type="number" id="scale-input" value="">
+            </label>
             <button id="rom-select-button">Charger</button>
         </div>
     </body>

@@ -29,6 +29,8 @@ button.addEventListener("click", start);
 
 function start() {
     const romInput = document.getElementById("rom-select");
+    const colorInput = document.getElementById("pixel-color");
+    const scaleInput = document.getElementById("scale-input");
 
     if (romInput.files.length <= 0) {
         console.warn("No file selected");
@@ -37,7 +39,7 @@ function start() {
 
     if (loop) cancelAnimationFrame(loop);
 
-    renderer = new Renderer(10, '#C36');
+    renderer = new Renderer(scaleInput.value, colorInput.value);
     keyboard = new Keyboard();
     speaker = new Speaker();
     cpu = new CPU(renderer, keyboard, speaker);

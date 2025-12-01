@@ -34,7 +34,10 @@ option, button {
     padding: 0 10px 0 10px;
 }
 button {
-    margin-top: 3px;
+    margin-top: 10px;
     color-scheme: dark;
     border-radius: 10px;
+}
+input {
+    margin: 5px;
 }
